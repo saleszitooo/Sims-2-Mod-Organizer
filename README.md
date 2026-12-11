@@ -75,8 +75,8 @@ On first launch, specify your game executable and Sims 2 Documents folder (e.g.,
 
 **Cloning & Running from Source** (Requires [.NET SDK 8](https://dotnet.microsoft.com/download/dotnet/8.0)):
 ```bash
-git clone <REPOSITORY-URL>
-cd <repository-folder>
+git clone https://github.com/saleszitooo/Sims-2-Mod-Organizer
+cd Sims-2-Mod-Organizer
 dotnet run --project src/S2MO
 ```
 
