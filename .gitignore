@@ -1,0 +1,10 @@
+bin/
+obj/
+build/
+dist/
+*.user
+.vs/
+.idea/
+
+# scripts de build (não publicados feitos para facilitar mnha vida)
+scripts/
