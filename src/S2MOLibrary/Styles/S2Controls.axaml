@@ -1,0 +1,177 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <!-- caixa de seleção do tema: quadrada, arredondada, com marca -->
+    <ControlTheme x:Key="S2CheckBox" TargetType="CheckBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="box"
+                  Width="20" Height="20"
+                  CornerRadius="6"
+                  BorderThickness="2"
+                  Background="{DynamicResource S2CheckBg}"
+                  BorderBrush="{DynamicResource S2CheckBorder}">
+            <Path Name="tick"
+                  Data="M5 12.5l4.5 4.5L19 7.5"
+                  Stroke="{DynamicResource S2AccentText}"
+                  StrokeThickness="3"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  Stretch="Uniform"
+                  Margin="2"
+                  IsVisible="False" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#box">
+        <Setter Property="BorderBrush" Value="{DynamicResource S2Accent}" />
+      </Style>
+      <Style Selector="^:checked /template/ Border#box">
+        <Setter Property="Background" Value="{DynamicResource S2AccentFill}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource S2Accent}" />
+      </Style>
+      <Style Selector="^:checked /template/ Path#tick">
+        <Setter Property="IsVisible" Value="True" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <!-- janelas -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource S2WindowBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Text}" />
+  </Style>
+
+  <!-- linhas das listas -->
+  <Style Selector="ListBoxItem">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="0,1" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource S2RowRadius}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Text}" />
+  </Style>
+  <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2Hover}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2Selected}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource S2SelectedEdge}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource S2SelectedEdgeThickness}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2Selected}" />
+  </Style>
+
+  <!-- botões da barra de ferramentas -->
+  <Style Selector="Button.s2tool">
+    <Setter Property="Background" Value="{DynamicResource S2ToolBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2ToolFg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource S2ToolBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Button.s2tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2ToolBgHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Text}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource S2ToolBorder}" />
+  </Style>
+  <Style Selector="Button.s2tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2ToolBgHover}" />
+  </Style>
+
+  <!-- itens da barra lateral (Horizon) -->
+  <Style Selector="Button.s2nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Muted}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="12" />
+  </Style>
+  <Style Selector="Button.s2nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2ToolBgHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Text}" />
+  </Style>
+  <Style Selector="Button.s2nav.active">
+    <Setter Property="Background" Value="{DynamicResource S2Selected}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Text}" />
+  </Style>
+  <Style Selector="Button.s2nav.active /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2Selected}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Text}" />
+  </Style>
+
+  <!-- botão principal (acento em gradiente) -->
+  <Style Selector="Button.s2primary">
+    <Setter Property="Background" Value="{DynamicResource S2AccentFill}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2AccentText}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.s2primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2AccentFill}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2AccentText}" />
+    <Setter Property="Opacity" Value="0.92" />
+  </Style>
+  <Style Selector="Button.s2primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.82" />
+  </Style>
+
+  <!-- botão branco do cartão "Pronto para jogar?" -->
+  <Style Selector="Button.s2white">
+    <Setter Property="Background" Value="White" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Accent}" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.s2white:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#F2F4FF" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Accent}" />
+  </Style>
+
+  <!-- botão suave (ações secundárias) -->
+  <Style Selector="Button.s2flat">
+    <Setter Property="Background" Value="{DynamicResource S2AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Accent}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Button.s2flat:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2ToolBgHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2Accent}" />
+  </Style>
+
+  <!-- aviso de recompilação -->
+  <Style Selector="Button.s2warn">
+    <Setter Property="Background" Value="{DynamicResource S2WarnBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2WarnFg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource S2WarnBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="12" />
+  </Style>
+  <Style Selector="Button.s2warn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource S2WarnBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource S2WarnFg}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
+  <!-- caixa de texto sem borda (dentro das cápsulas de busca) -->
+  <Style Selector="TextBox.s2bare">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox.s2bare:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="TextBox.s2bare:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+</Styles>
