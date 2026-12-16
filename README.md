@@ -1,6 +1,24 @@
 # Sims 2 Mod Organizer
 
-**v0.5.0 Beta - themes Update**
+**v0.6.0 Beta - BugFixes Update**
+
+### New Features and Fixes
+- **Merging Fixed (Compile Merge):**
+- Fixed a private group collision (`0xFFFFFFFF`) that caused various CC items and objects to disappear during compilation (each package is now assigned a unique group via CRC24, with automatic updates to `3IDR`/`RCOL` references). 
+- Packages are no longer split in half between `Merge1` and `Merge2`. 
+- Behavior mods/scripts (`BHAV`, `TTAB`, `GLOB`, etc.), fences (`XFNC`), and lots are now preserved in their entirety within subfolders, following the profile's priority order. 
+- **Folder Installation and Drag-and-Drop:**
+- Added support for installing entire folders via **Install → Install Entire Folder...** or by dragging and dropping files/folders directly into the window (with an optional auto-enable feature). 
+- **DBPF Reading and Flags:**
+- Fixed false-positive "corrupted package" errors in small, padded indices, as well as false conflicts involving the `0xFFFFFFFF` group. 
+- Added explanatory tooltips for flags (hover over: `Overrides`, `Overridden`, `Both`, `Redundant`, `Issue`). 
+- **UI Improvements (all themes):**
+- Added resizable divider bars between the **Mods**, **Files/Security**, and **Log** sections. 
+- Fixed text clipping in the Settings menu (for *Execution Command* and *Size Limit (MB)* fields) and increased the width of the flags column. 
+- **Extras in this version:**
+- Animated, transparent splash screen (with a fix for Wine compatibility), a button for automatic updates via GitHub Releases, support for "Gear Lever" (`.zsync`) in the AppImage version, and update scripts included in the portable `.zip` archives.
+
+------------------------------------------------------------------------------------------------------------------
 
 Created, Designed, and Compiled by: **Vinícius Sales**
 
