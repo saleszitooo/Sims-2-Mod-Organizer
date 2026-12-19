@@ -107,23 +107,6 @@ You can use a custom data directory via `--data-dir PATH` or the `S2MO_HOME` env
 
 ---
 
-## What's New in v0.5.0 Beta - themes Update
-
-- **Animated Transparent Splash Screen:** Added an SKlauncher-inspired frameless, 100% transparent splash screen (`0.0s–3.05s` choreography with `cubic-bezier(0.22, 1, 0.36, 1)` slide/mask reveal) that preloads the package cache and mod list in the background before opening the main window, including a `WS_EX_LAYERED` (`UpdateLayeredWindow`) path for transparent rendering under Wine/non-composited Win32 setups.
-- **Dynamic Version Sync:** Splash screen, main window, About dialog, `--version`, and updater read version metadata dynamically from the assembly.
-- **Themes & Visual Refresh (`S2MOLibrary`):** Added the Plumbob `S2MO` icon to the theme header bar while keeping the classic icon in the About dialog and taskbar; updated About/Credits and copyright details.
-- **Automatic Updates (`saleszitooo/Sims-2-Mod-Organizer`):**
-  - Added an **Updates** button in the main toolbar (all themes) that checks GitHub Releases and downloads/applies updates automatically for AppImage, Windows Portable, and Linux Portable.
-  - Added `gh-releases-zsync` update metadata and `.zsync` generation to AppImage builds for **Gear Lever** and **AppImageUpdate**.
-  - Bundled standalone portable updater scripts (`Atualizar S2MO.bat` for Windows, `atualizar-s2mo.sh` for Linux) inside the portable `.zip` packages.
-- **Bug Fixes & Stability:**
-  - Fixed missing Avalonia 11 namespace imports (`FlyoutBase`, `TextElement`) in `S2MOLibrary`.
-  - Fixed nullable selection handling (`CS8604`/`CS8602` warnings) in `MainWindow` and unsubscribed the log event listener on window close to avoid leaks when switching themes or languages.
-  - Fixed preview bitmap disposal in `ModWindow` and `ThumbnailWindow`, and added bounds guards for package conflict rows and malformed DBPF resource offsets/sizes.
-  - Fixed AppDir file permissions for multi-user AppImage execution and eliminated the Wine splash black-bar rendering artifact.
-
----
-
 ## Credits
 
 - **Created, Designed, and Compiled by:** Vinícius Sales
@@ -131,12 +114,6 @@ You can use a custom data directory via `--data-dir PATH` or the `S2MO_HOME` env
 - **SimPE** (Ambertation / Quaxi) & DBPF format documentation via SimsWiki.
 - **Mod Organizer / MO2 team** (Tannin and contributors) for UI inspiration.
 - Libraries: [Avalonia](https://avaloniaui.net/) (MIT), [SharpCompress](https://github.com/adamhathcock/sharpcompress) (MIT).
-
----
-
-## License
-
-GNU General Public License v3 or later — see [LICENSE](LICENSE).
 
 ---
 
@@ -156,3 +133,10 @@ packages are now organized efficiently and in the correct order of priority.
 downward. 
 - Enabled column resizing and horizontal scrolling for the content and conflict tables in the Mod window; also added an adjustable divider and
 tooltips that display full names.
+
+
+---
+
+## License
+
+GNU General Public License v3 or later — see [LICENSE](LICENSE).
